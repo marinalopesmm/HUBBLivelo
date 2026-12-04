@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#fcfc30">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Hub BB">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Hub de Benefícios BB + Livelo Invest+</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#e4e9f3;--app:#f6f7fb;--card:#fff;--fg:#14213d;--mu:#5b6578;--ln:#c9d0e0;--bl:#0038a8;--blf:#fff;--pk:#c2185b;--ok:#0b7a43;--er:#c62828}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#080c17;--app:#0f1524;--card:#18203a;--fg:#e8ecf5;--mu:#9aa6c0;--ln:#2a3556;--bl:#7fa6ff;--blf:#0f1524;--pk:#ff86bd;--ok:#5fd493;--er:#ff8a80}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#080c17;--app:#0f1524;--card:#18203a;--fg:#e8ecf5;--mu:#9aa6c0;--ln:#2a3556;--bl:#7fa6ff;--blf:#0f1524;--pk:#ff86bd;--ok:#5fd493;--er:#ff8a80}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{position:relative;max-width:430px;height:100%;margin:0 auto;background:var(--app);overflow:hidden;box-shadow:0 0 0 1px var(--ln)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.scr{height:100%;overflow:auto;padding-bottom:84px}
+.top{background:#fcfc30;color:#0038a8;padding:16px;font-weight:700;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:2}
+.top button{background:none;border:0;color:#0038a8;font-weight:700;padding:6px;min-height:44px}.top .sp{margin-left:auto;font-size:20px}
+.pd{padding:14px}.cd{background:var(--card);border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 1px 4px #0002}
+.mu{color:var(--mu);font-size:.88rem}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pts{background:#0038a8;color:#fff}.pts b{font-size:2rem;display:block}.pts small{color:#ffb3d9}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gr button{background:var(--card);border:0;border-radius:12px;padding:14px 8px;min-height:56px;box-shadow:0 1px 4px #0002;font-weight:600}
+.car{display:flex;gap:10px;overflow:auto;padding:4px 2px 8px}.car button{flex:0 0 140px;background:var(--card);border:0;border-radius:12px;padding:12px;text-align:left;box-shadow:0 1px 4px #0002}.car span{font-size:30px;display:block}.car small{color:var(--pk);font-weight:600}
+.pg{height:8px;background:var(--ln);border-radius:8px;margin:8px 0 2px}.pg i{display:block;width:60%;height:100%;background:var(--pk);border-radius:8px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ch button{border:1px solid var(--ln);background:var(--card);border-radius:20px;padding:9px 14px;min-height:44px}.ch button.on{background:var(--bl);color:var(--blf);border-color:var(--bl)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--card);border-radius:12px;padding:14px;margin:6px 0;box-shadow:0 1px 4px #0002;min-height:48px}.opt.on{border-color:var(--bl)}
+.pri{display:block;width:100%;background:var(--bl);color:var(--blf);border:0;border-radius:12px;padding:14px;font-weight:700;margin-top:10px;min-height:48px}
+.lnk{display:block;width:100%;background:none;border:0;color:var(--bl);padding:12px;min-height:48px}
+.tg{width:52px;height:30px;border-radius:30px;border:0;background:var(--ln);position:relative;flex:none}.tg.on{background:var(--bl)}.tg:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}.tg.on:after{left:25px}
+.bg{position:absolute;inset:0;background:#0007;display:flex;align-items:flex-end;z-index:5}
+.sheet{background:var(--card);border-radius:22px 22px 0 0;padding:18px;width:100%;max-height:92%;overflow:auto;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(60%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+.bdg{display:inline-block;background:#fff3b0;color:#0038a8;border-radius:20px;padding:3px 10px;font-size:.8rem;font-weight:700}
+.big{font-size:56px;text-align:center}.sheet h3{margin:6px 0}
+.sim{position:absolute;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:4;background:#0038a8;color:#fff;border:0;border-radius:28px;padding:12px 16px;min-height:48px;box-shadow:0 2px 8px #0005;font-weight:600}
+.lock{position:absolute;inset:0;z-index:6;background:linear-gradient(#1b2b52,#3b2f63);color:#fff;padding:70px 16px}.clock{font-size:64px;text-align:center;margin-bottom:60px}
+.ntf{display:grid;gap:2px;width:100%;text-align:left;background:#fffffff0;color:#14213d;border:0;border-radius:16px;padding:12px}.ntf small{color:#5b6578}
+.qr{display:grid;grid-template-columns:repeat(21,1fr);width:170px;height:170px;margin:10px auto;border:8px solid #fff;background:#fff}.qr i{background:#111}.qr i.w{background:#fff}
+input{width:100%;font:inherit;color:var(--fg);background:var(--app);padding:12px;border:1px solid var(--ln);border-radius:10px;margin:6px 0}
+.ok{color:var(--ok);font-weight:700}.er{color:var(--er)}.pos{color:var(--ok)}.neg{color:var(--pk)}
+.toast{position:absolute;left:16px;right:16px;bottom:84px;background:#14213d;color:#fff;border-radius:12px;padding:12px;z-index:7;text-align:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),nf=n=>n.toLocaleString("pt-BR");
+const O={
+ mcd:{i:"🍦",b:"Perto de você • 350 m",t:"Que tal uma casquinha, Carlos?",x:"Você está perto de um McDonald’s. Troque 300 pontos Livelo por 1 casquinha agora.",c:300,n:"1 casquinha",v:"Válido por 2 horas. Apresente no balcão."},
+ vip:{i:"✈️",b:"Aeroporto de Brasília",t:"Sala VIP disponível",x:"Você está no aeroporto. Resgate 1 acesso à Sala VIP por 4.500 pontos.",c:4500,n:"Acesso à Sala VIP",v:"Válido hoje. Apresente na entrada da sala."},
+ cash:{i:"⛽",b:"Perto de um posto",t:"Abasteceu aqui?",x:"Troque 1.000 pontos por R$ 10 de cashback na fatura.",c:1000,n:"R$ 10 de cashback",v:"Crédito na próxima fatura."}};
+const C=[["Fundação BB","🏛️"],["Greenpeace","🌳"],["Médicos Sem Fronteiras","🩺"],["AACD","♿"],["GRAACC","🎗️"]];
+const H0=()=>[{d:"28/11",t:"Cashback na fatura",p:-1000,c:"Trocas"},{d:"15/11",t:"Aporte Livelo Invest+",p:1250,c:"Investimentos"},{d:"02/11",t:"Sala VIP, Aeroporto de Brasília",p:-4500,c:"Trocas"},{d:"20/10",t:"Casquinha",p:-300,c:"Trocas"},{d:"05/10",t:"Pontos de compras no cartão",p:3120,c:"Acúmulo"}];
+const D=()=>({pts:48250,hist:H0(),loc:true,chips:{Lanches:1,Viagens:1},freq:"Normal",don:{on:false,cause:null,amt:500},scr:"home"});
+let P;try{P=JSON.parse(localStorage.getItem("bbhub"))||D()}catch(e){P=D()}
+let offer=null,menu=false,lock=false,toast="",dm="",hf="Todas",ap="",calc=0,vc=null;
+const save=()=>{try{localStorage.setItem("bbhub",JSON.stringify(P))}catch(e){}};
+const say=m=>{toast=m;R();setTimeout(()=>{toast="";R()},2800)};
+const add=(t,p,c)=>P.hist.unshift({d:"Hoje",t,p,c});
+function qr(){const N=21;let h="";for(let y=0;y<N;y++)for(let x=0;x<N;x++){const f=(ox,oy)=>{const a=x-ox,b=y-oy;if(a<0||b<0||a>6||b>6)return null;return a==0||a==6||b==0||b==6||(a>=2&&a<=4&&b>=2&&b<=4)};let d=f(0,0);if(d===null)d=f(14,0);if(d===null)d=f(0,14);if(d===null){if((x<=7&&y<=7)||(x>=13&&y<=7)||(x<=7&&y>=13))d=false;else d=((x*31+y*17+x*y*7)%5)<2}h+=`<i class="${d?"":"w"}"></i>`}return h}
+const hdr=(t,b)=>`<div class="top">${b?`<button data-a="back" aria-label="Voltar">‹ Voltar</button>`:""}<span>${t}</span>${t==="Cartões"?`<button class="sp" data-a="go:prefs" aria-label="Preferências">⚙️</button>`:""}</div>`;
+function body(){const s=P.scr,top=hdr;
+ if(s==="home")return top("Banco do Brasil")+`<div class="pd"><p class="mu">Olá, Carlos</p><div class="cd">Conta corrente<b style="display:block;font-size:1.4rem">R$ 12.480,32</b></div><div class="gr"><button data-a="noop">Pix</button><button data-a="noop">Extrato</button><button data-a="noop">Investir</button><button data-a="go:hub">💳 Cartões</button></div></div>`;
+ if(s==="hub")return top("Cartões")+`<div class="pd"><div class="cd pts"><small>Seus pontos Livelo</small><b>${nf(P.pts)}</b></div><b>Escolhidos para você</b><div class="car">${Object.keys(O).map(k=>`<button data-a="offer:${k}"><span>${O[k].i}</span>${O[k].n}<br><small>${nf(O[k].c)} pts</small></button>`).join("")}</div><div class="cd">Faltam R$ 2.000 em aportes para +20% de pontos<div class="pg"><i></i></div></div><div class="gr"><button data-a="offer:mcd">Resgatar pontos</button><button data-a="offer:vip">Salas VIP</button><button data-a="offer:cash">Cashback</button><button data-a="go:invest">Livelo Invest+</button><button data-a="go:hist">Histórico</button><button data-a="go:doar">Doar pontos</button></div></div>`;
+ if(s==="voucher")return top("Voucher")+`<div class="pd"><div class="cd" style="text-align:center"><span class="ok">Troca concluída</span><br><b>${vc.n}</b><div class="qr" role="img" aria-label="QR Code do voucher">${qr()}</div><span class="mu">${vc.v}</span><br><span class="mu">Novo saldo: ${nf(P.pts)} pontos</span></div><button class="pri" data-a="noop">Salvar na Carteira</button><button class="lnk" data-a="go:hub">Concluir</button></div>`;
+ if(s==="hist"){const L=P.hist.filter(e=>hf==="Todas"||e.c===hf);return top("Histórico de utilização",1)+`<div class="pd"><div class="ch">${["Todas","Trocas","Doações","Investimentos"].map(c=>`<button class="${hf===c?"on":""}" data-a="hf:${c}">${c}</button>`).join("")}</div>${L.map(e=>`<div class="cd row"><span>${e.t}<br><span class="mu">${e.d}</span></span><b class="${e.p>0?"pos":e.p<0?"neg":"mu"}">${e.p?(e.p>0?"+":"")+nf(e.p)+" pts":"—"}</b></div>`).join("")||`<p class="mu">Nada por aqui ainda.</p>`}</div>`}
+ if(s==="doar"){const d=P.don;return top("Doar pontos",1)+`<div class="pd"><div class="cd row"><span>Doação automática<br><span class="mu">${d.on?`Ativa: ${nf(d.amt)} pts por mês para ${d.cause}`:"Desativada"}</span></span><button class="tg ${d.on?"on":""}" data-a="don" role="switch" aria-checked="${d.on}" aria-label="Doação automática"></button></div>${dm?`<p class="er">${dm}</p>`:""}<b>Escolha a causa</b>${C.map(c=>`<button class="opt ${d.cause===c[0]?"on":""}" data-a="cause:${c[0]}">${c[1]} ${c[0]}</button>`).join("")}<b>Quanto doar por mês</b><div class="ch">${[200,500,1000].map(n=>`<button class="${d.amt===n?"on":""}" data-a="amt:${n}">${nf(n)} pts</button>`).join("")}</div><p class="mu">Você pode ativar ou desativar quando quiser. As doações saem no dia 1º de cada mês e aparecem no histórico.</p></div>`}
+ if(s==="prefs")return top("Personalização e localização",1)+`<div class="pd"><div class="cd row">Usar minha localização para ofertas<button class="tg ${P.loc?"on":""}" data-a="loc" role="switch" aria-checked="${P.loc}" aria-label="Usar localização"></button></div><b>Seus interesses</b><div class="ch">${["Lanches","Viagens","Combustível","Supermercado","Cinema"].map(c=>`<button class="${P.chips[c]?"on":""}" data-a="chip:${c}">${c}</button>`).join("")}</div><b>Frequência de avisos</b><div class="ch">${["Poucos","Normal","Muitos"].map(c=>`<button class="${P.freq===c?"on":""}" data-a="freq:${c}">${c}</button>`).join("")}</div><p class="mu">Mostramos ofertas com base no seu histórico de compras e na sua localização, só quando você permite. Você pode desligar a qualquer momento.</p></div>`;
+ if(s==="invest")return top("Livelo Invest+",1)+`<div class="pd"><div class="cd">Invista e acelere seus pontos Livelo: cada R$ 1 aportado rende 0,5 ponto.<input id="ap" inputmode="numeric" placeholder="Valor do aporte em R$" value="${ap}"><button class="pri" data-a="calc">Simular</button></div>${calc?`<div class="cd"><span class="ok">+${nf((+ap||0)*0.5)} pontos</span><br><span class="mu">para um aporte de R$ ${nf(+ap||0)}</span><button class="pri" data-a="inv">Investir agora</button></div>`:""}</div>`;
+ return ""}
+function R(){let h=`<div class="scr">${body()}</div>`;
+ if(!lock)h+=`<button class="sim" data-a="menu">📍 Simular</button>`;
+ if(offer){const o=O[offer];h+=`<div class="bg" data-a="close"><div class="sheet" role="dialog" aria-label="Oferta"><span class="bdg">${o.b}</span><div class="big">${o.i}</div><h3>${o.t}</h3><p>${o.x}</p><p class="mu">Saldo: ${nf(P.pts)} → ${nf(P.pts-o.c)} pontos<br>Sugerido pelo seu histórico</p><button class="pri" data-a="trade">Trocar ${nf(o.c)} pontos</button><button class="lnk" data-a="close">Agora não</button></div></div>`}
+ if(menu)h+=`<div class="bg" data-a="menu"><div class="sheet"><b>Simular contexto (demonstração)</b><p class="mu">Escolha onde o cliente está para ver a oferta aparecer.</p><button class="opt" data-a="sim:mcd">🍔 Perto de um McDonald’s (350 m)</button><button class="opt" data-a="sim:vip">✈️ No aeroporto</button><button class="opt" data-a="sim:cash">⛽ Em um posto de combustível</button><button class="opt" data-a="push">🔔 Receber como notificação push</button><button class="lnk" data-a="reset">Reiniciar demonstração</button></div></div>`;
+ if(lock)h+=`<div class="lock"><div class="clock">9:41</div><button class="ntf" data-a="lockopen"><small>BANCO DO BRASIL • agora</small><b>Que tal uma casquinha, Carlos?</b><span>Você está perto de um McDonald’s. Toque para ver.</span></button></div>`;
+ if(toast)h+=`<div class="toast" role="status">${toast}</div>`;
+ $("#app").innerHTML=h}
+function act(a){const[k,v]=a.split(":");
+ if(k==="go")P.scr=v;
+ else if(k==="back")P.scr={prefs:"hub",invest:"hub",hist:"hub",doar:"hub",hub:"home"}[P.scr]||"hub";
+ else if(k==="menu")menu=!menu;
+ else if(k==="sim"){menu=false;if(!P.loc)return say("Ative a localização para receber ofertas.");offer=v}
+ else if(k==="push"){menu=false;if(!P.loc)return say("Ative a localização para receber ofertas.");lock=true}
+ else if(k==="lockopen"){lock=false;offer="mcd"}
+ else if(k==="offer")offer=v;
+ else if(k==="close")offer=null;
+ else if(k==="trade"){const o=O[offer];if(P.pts<o.c){offer=null;return say("Pontos insuficientes para esta troca.")}P.pts-=o.c;add(o.n,-o.c,"Trocas");vc=o;offer=null;P.scr="voucher"}
+ else if(k==="loc")P.loc=!P.loc;
+ else if(k==="chip")P.chips[v]=!P.chips[v];
+ else if(k==="freq")P.freq=v;
+ else if(k==="hf")hf=v;
+ else if(k==="cause"){P.don.cause=v;dm=""}
+ else if(k==="amt")P.don.amt=+v;
+ else if(k==="don"){const d=P.don;if(!d.on){if(!d.cause)dm="Escolha uma causa para ativar.";else{d.on=true;dm="";add("Doação automática ativada: "+d.cause,0,"Doações")}}else{d.on=false;add("Doação automática desativada",0,"Doações")}}
+ else if(k==="calc")calc=1;
+ else if(k==="inv"){const g=Math.round((+ap||0)*0.5);if(!g)return say("Informe um valor de aporte.");P.pts+=g;add("Aporte Livelo Invest+ simulado",g,"Investimentos");calc=0;ap="";say("Aporte simulado. Você ganhou "+nf(g)+" pontos.")}
+ else if(k==="reset"){P=D();menu=false;offer=null;calc=0;ap="";hf="Todas";dm=""}
+ save();R()}
+document.addEventListener("input",e=>{if(e.target.id==="ap")ap=e.target.value});
+document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(!el)return;if(el.classList.contains("bg")&&e.target!==el)return;if(el.dataset.a==="noop")return;act(el.dataset.a)});
+R();
+</script>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
